@@ -106,9 +106,17 @@
     .course-card:not(.is-open) .course-toggle-label-close {
       display: none;
     }
+    /* 카테고리 페이지 전환 애니메이션 */
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-active {
+      animation: pageFadeIn 0.28s ease-out;
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-brand-600 selection:text-white">
+<body class="antialiased selection:bg-brand-600 selection:text-white min-h-screen flex flex-col">
 
   <!-- ==================== 1. 상단 네비게이션 ==================== -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100">
@@ -127,13 +135,13 @@
 
       <!-- 데스크톱 메뉴 -->
       <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-slate-600">
-        <a href="#about" class="hover:text-brand-700 transition">교회소개</a>
-        <a href="#worship" class="hover:text-brand-700 transition">예배안내</a>
-        <a href="#discipleship" class="hover:text-brand-700 transition">양육과정</a>
-        <a href="#sermons" class="hover:text-brand-700 transition">설교말씀</a>
-        <a href="#bulletin" class="hover:text-brand-700 transition">온라인주보</a>
-        <a href="#location" class="hover:text-brand-700 transition">오시는길</a>
-        <a href="#newcomer" class="px-4 py-2 rounded-full bg-brand-700 text-white hover:bg-brand-800 transition shadow-sm">
+        <a href="#about" data-nav="about" class="nav-item py-1 border-b-2 border-transparent hover:text-brand-700 transition">교회소개</a>
+        <a href="#worship" data-nav="worship" class="nav-item py-1 border-b-2 border-transparent hover:text-brand-700 transition">예배안내</a>
+        <a href="#discipleship" data-nav="discipleship" class="nav-item py-1 border-b-2 border-transparent hover:text-brand-700 transition">양육과정</a>
+        <a href="#sermons" data-nav="sermons" class="nav-item py-1 border-b-2 border-transparent hover:text-brand-700 transition">설교말씀</a>
+        <a href="#bulletin" data-nav="bulletin" class="nav-item py-1 border-b-2 border-transparent hover:text-brand-700 transition">온라인주보</a>
+        <a href="#location" data-nav="location" class="nav-item py-1 border-b-2 border-transparent hover:text-brand-700 transition">오시는길</a>
+        <a href="#newcomer" data-nav="newcomer" data-nav-pill="true" class="px-4 py-2 rounded-full bg-brand-700 text-white hover:bg-brand-800 transition shadow-sm">
           새가족 안내
         </a>
       </nav>
@@ -148,18 +156,20 @@
 
     <!-- 모바일 드롭다운 메뉴 -->
     <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-100 px-4 pt-2 pb-5 space-y-2 text-sm font-medium">
-      <a href="#about" class="block py-2 px-3 rounded-lg hover:bg-brand-50 text-slate-700">교회소개</a>
-      <a href="#worship" class="block py-2 px-3 rounded-lg hover:bg-brand-50 text-slate-700">예배안내</a>
-      <a href="#discipleship" class="block py-2 px-3 rounded-lg hover:bg-brand-50 text-slate-700">양육과정</a>
-      <a href="#sermons" class="block py-2 px-3 rounded-lg hover:bg-brand-50 text-slate-700">설교말씀</a>
-      <a href="#bulletin" class="block py-2 px-3 rounded-lg hover:bg-brand-50 text-slate-700">온라인주보</a>
-      <a href="#location" class="block py-2 px-3 rounded-lg hover:bg-brand-50 text-slate-700">오시는길</a>
-      <a href="#newcomer" class="block py-2.5 px-3 rounded-lg bg-brand-700 text-white text-center font-semibold mt-2">새가족 안내</a>
+      <a href="#top" data-mobile-nav="top" class="block py-2 px-3 rounded-lg hover:bg-brand-50 text-slate-700">홈</a>
+      <a href="#about" data-mobile-nav="about" class="block py-2 px-3 rounded-lg hover:bg-brand-50 text-slate-700">교회소개</a>
+      <a href="#worship" data-mobile-nav="worship" class="block py-2 px-3 rounded-lg hover:bg-brand-50 text-slate-700">예배안내</a>
+      <a href="#discipleship" data-mobile-nav="discipleship" class="block py-2 px-3 rounded-lg hover:bg-brand-50 text-slate-700">양육과정</a>
+      <a href="#sermons" data-mobile-nav="sermons" class="block py-2 px-3 rounded-lg hover:bg-brand-50 text-slate-700">설교말씀</a>
+      <a href="#bulletin" data-mobile-nav="bulletin" class="block py-2 px-3 rounded-lg hover:bg-brand-50 text-slate-700">온라인주보</a>
+      <a href="#location" data-mobile-nav="location" class="block py-2 px-3 rounded-lg hover:bg-brand-50 text-slate-700">오시는길</a>
+      <a href="#newcomer" data-mobile-nav="newcomer" data-nav-pill="true" class="block py-2.5 px-3 rounded-lg bg-brand-700 text-white text-center font-semibold mt-2">새가족 안내</a>
     </div>
   </header>
 
+  <main class="flex-1">
   <!-- ==================== 2. 히어로 섹션 ==================== -->
-  <section id="top" class="relative overflow-hidden border-b border-slate-100">
+  <section id="top" data-page="top" class="relative overflow-hidden border-b border-slate-100">
     <div class="hero-pattern absolute inset-0 opacity-25 pointer-events-none"></div>
     <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28 lg:py-32">
       <div class="max-w-3xl">
@@ -183,7 +193,10 @@
           대한예수교장로회 플랫폼교회는 말씀과 예배 안에서 복음의 본질을 깊이 경험하고, 각자의 가정과 일터에서 하나님 나라의 증인으로 살아가도록 세우는 공동체입니다.
         </p>
         <div class="mt-9 flex flex-wrap items-center gap-3.5">
-          <a href="#worship" class="px-6 py-3.5 rounded-xl bg-brand-700 text-white font-semibold text-sm sm:text-base hover:bg-brand-800 transition shadow-sm">
+          <a href="#about" class="px-6 py-3.5 rounded-xl bg-brand-700 text-white font-semibold text-sm sm:text-base hover:bg-brand-800 transition shadow-sm">
+            교회소개
+          </a>
+          <a href="#worship" class="px-6 py-3.5 rounded-xl bg-white text-brand-800 border border-brand-200 font-semibold text-sm sm:text-base hover:bg-brand-50 transition">
             예배 시간 및 오시는 길
           </a>
           <a href="#discipleship" class="px-6 py-3.5 rounded-xl bg-white text-brand-800 border border-brand-200 font-semibold text-sm sm:text-base hover:bg-brand-50 transition">
@@ -201,11 +214,12 @@
           </a>
         </div>
       </div>
+
     </div>
   </section>
 
   <!-- ==================== 3. 교회 소개 및 4대 핵심 가치 ==================== -->
-  <section id="about" class="py-20 sm:py-24 bg-white">
+  <section id="about" data-page="about" class="hidden py-20 sm:py-24 bg-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="grid lg:grid-cols-12 gap-12 items-start">
         <div class="lg:col-span-5">
@@ -294,7 +308,7 @@
   </section>
 
   <!-- ==================== 4. 예배 및 모임 안내 ==================== -->
-  <section id="worship" class="py-20 sm:py-24 bg-brand-50/50 border-y border-slate-100">
+  <section id="worship" data-page="worship" class="hidden py-20 sm:py-24 bg-brand-50/50 border-y border-slate-100">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto">
         <p class="text-xs font-bold tracking-widest text-brand-600 uppercase">WORSHIP & GATHERINGS</p>
@@ -334,10 +348,10 @@
         <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
           <div>
             <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-800">주일 오후</span>
-            <h3 class="mt-4 text-xl font-bold text-slate-900">점심식사 · 팀모임</h3>
+            <h3 class="mt-4 text-xl font-bold text-slate-900">팀모임</h3>
             <p class="mt-1.5 text-2xl font-bold text-brand-700">오후 1:30</p>
             <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
-              예배 직후 함께 식사 교제를 나누고, 팀별로 모여 매일 묵상한 말씀과 삶을 나눕니다.
+              예배 후 팀별로 모여 매일 묵상한 말씀과 삶을 나눕니다.
             </p>
           </div>
           <div class="mt-5 pt-3.5 border-t border-slate-100 text-xs font-medium text-slate-500">
@@ -363,7 +377,7 @@
   </section>
 
   <!-- ==================== 5. 양육과정 안내 (클릭 시 아래로 펼쳐지고 재클릭 시 닫힘) ==================== -->
-  <section id="discipleship" class="py-20 sm:py-24 bg-white border-b border-slate-100">
+  <section id="discipleship" data-page="discipleship" class="hidden py-20 sm:py-24 bg-white border-b border-slate-100">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <!-- 섹션 헤더 -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b-2 border-gold-600/80">
@@ -453,11 +467,11 @@
                   <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-semibold text-brand-800">16주 · 수료 후 팀 배정</span>
                 </div>
                 <h3 class="mt-1 text-lg sm:text-xl font-bold text-slate-900">새가족반</h3>
-                <p class="mt-0.5 text-xs sm:text-sm text-slate-600 truncate">교재 『이야기로 본 새가족 성경공부』</p>
+                <p class="mt-0.5 text-xs sm:text-sm text-slate-600 truncate">교재 『이야기로 본 새가족 성경공부』 · 4강 16과를 한 주에 한 과씩</p>
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0 text-brand-800">
-              <span class="hidden sm:inline text-xs font-semibold course-toggle-label-open">상세 보기</span>
+              <span class="hidden sm:inline text-xs font-semibold course-toggle-label-open">커리큘럼 보기</span>
               <span class="hidden sm:inline text-xs font-semibold course-toggle-label-close">닫기</span>
               <span class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center">
                 <svg class="w-4 h-4 course-chevron" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
@@ -470,21 +484,118 @@
           <div id="panel-step1" class="course-panel">
             <div class="course-panel-inner">
               <div class="px-5 sm:px-7 pb-6 pt-1 border-t border-slate-200 bg-white">
-                <div class="mt-4 grid sm:grid-cols-2 gap-4">
-                  <div class="p-5 rounded-xl bg-brand-50/50 border border-brand-100">
-                    <div class="text-xs font-bold text-brand-700">사용 교재</div>
-                    <div class="mt-1.5 text-base font-bold text-slate-900">『이야기로 본 새가족 성경공부』</div>
-                    <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed break-keep">
-                      성경 전체의 흐름과 복음의 핵심을 이야기 형식으로 쉽고 깊이 있게 배웁니다.
-                    </p>
+                <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-gold-50/80 border border-gold-200/90">
+                  <div>
+                    <span class="text-xs font-bold text-gold-700">사용 교재</span>
+                    <div class="mt-0.5 text-sm font-bold text-slate-900">『이야기로 본 새가족 성경공부』 · 4강 16과를 한 주에 한 과씩</div>
                   </div>
-                  <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
-                    <div class="text-xs font-bold text-brand-700">기간 및 수료 안내</div>
-                    <div class="mt-1.5 text-base font-bold text-slate-900">16주 과정 · 수료 시 팀 배정</div>
-                    <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed break-keep">
-                      16주 과정을 수료하면 플랫폼교회 소그룹 팀에 배정되어 말씀 묵상과 공동체 교제에 함께하게 됩니다.
-                    </p>
+                  <div class="text-xs font-semibold text-slate-600">
+                    16주 · 수료 후 팀 배정
                   </div>
+                </div>
+
+                <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <!-- 1강 · 1–4주 -->
+                  <div class="p-5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+                    <div class="text-xs font-bold text-gold-600">1강 · 1–4주</div>
+                    <h4 class="mt-1 text-sm sm:text-base font-bold text-slate-900 break-keep">믿는다는 것은 무엇일까요?</h4>
+                    <ol class="mt-3 divide-y divide-slate-200/70 text-xs">
+                      <li class="py-2 flex items-start gap-2.5">
+                        <span class="w-7 shrink-0 font-bold text-gold-700">1주</span>
+                        <span class="text-slate-700 leading-relaxed break-keep">어떻게 믿나요? vs 누구를 믿나요?</span>
+                      </li>
+                      <li class="py-2 flex items-start gap-2.5">
+                        <span class="w-7 shrink-0 font-bold text-gold-700">2주</span>
+                        <span class="text-slate-700 leading-relaxed break-keep">왜 잘 안 믿어질까요?</span>
+                      </li>
+                      <li class="py-2 flex items-start gap-2.5">
+                        <span class="w-7 shrink-0 font-bold text-gold-700">3주</span>
+                        <span class="text-slate-700 leading-relaxed break-keep">내가 어떤 존재인지 아시나요?</span>
+                      </li>
+                      <li class="py-2 flex items-start gap-2.5">
+                        <span class="w-7 shrink-0 font-bold text-gold-700">4주</span>
+                        <span class="text-slate-700 leading-relaxed break-keep">누가 뭐라 해도 당신은 소중합니다</span>
+                      </li>
+                    </ol>
+                  </div>
+
+                  <!-- 2강 · 5–8주 -->
+                  <div class="p-5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+                    <div class="text-xs font-bold text-gold-600">2강 · 5–8주</div>
+                    <h4 class="mt-1 text-sm sm:text-base font-bold text-slate-900 break-keep">당신을 위해 준비했습니다</h4>
+                    <ol class="mt-3 divide-y divide-slate-200/70 text-xs">
+                      <li class="py-2 flex items-start gap-2.5">
+                        <span class="w-7 shrink-0 font-bold text-gold-700">5주</span>
+                        <span class="text-slate-700 leading-relaxed break-keep">누가 언제부터 무엇을 했다고요?</span>
+                      </li>
+                      <li class="py-2 flex items-start gap-2.5">
+                        <span class="w-7 shrink-0 font-bold text-gold-700">6주</span>
+                        <span class="text-slate-700 leading-relaxed break-keep">지불하신 대가는 무엇일까요?</span>
+                      </li>
+                      <li class="py-2 flex items-start gap-2.5">
+                        <span class="w-7 shrink-0 font-bold text-gold-700">7주</span>
+                        <span class="text-slate-700 leading-relaxed break-keep">아담의 죄가 왜 나의 죄입니까?</span>
+                      </li>
+                      <li class="py-2 flex items-start gap-2.5">
+                        <span class="w-7 shrink-0 font-bold text-gold-700">8주</span>
+                        <span class="text-slate-700 leading-relaxed break-keep">그 선물, 나도 받을 수 있나요?</span>
+                      </li>
+                    </ol>
+                  </div>
+
+                  <!-- 3강 · 9–12주 -->
+                  <div class="p-5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+                    <div class="text-xs font-bold text-gold-600">3강 · 9–12주</div>
+                    <h4 class="mt-1 text-sm sm:text-base font-bold text-slate-900 break-keep">신앙생활! 균형이 중요합니다</h4>
+                    <ol class="mt-3 divide-y divide-slate-200/70 text-xs">
+                      <li class="py-2 flex items-start gap-2.5">
+                        <span class="w-7 shrink-0 font-bold text-gold-700">9주</span>
+                        <span class="text-slate-700 leading-relaxed break-keep">나는 얼마나 치우쳐 있을까요?</span>
+                      </li>
+                      <li class="py-2 flex items-start gap-2.5">
+                        <span class="w-7 shrink-0 font-bold text-gold-700">10주</span>
+                        <span class="text-slate-700 leading-relaxed break-keep">하나만 잘하면 안 되나요?</span>
+                      </li>
+                      <li class="py-2 flex items-start gap-2.5">
+                        <span class="w-7 shrink-0 font-bold text-gold-700">11주</span>
+                        <span class="text-slate-700 leading-relaxed break-keep">왜 이렇게 다른 사람들이 모였나요?</span>
+                      </li>
+                      <li class="py-2 flex items-start gap-2.5">
+                        <span class="w-7 shrink-0 font-bold text-gold-700">12주</span>
+                        <span class="text-slate-700 leading-relaxed break-keep">절대로 양보할 수 없는 것, 그것은?</span>
+                      </li>
+                    </ol>
+                  </div>
+
+                  <!-- 4강 · 13–16주 -->
+                  <div class="p-5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+                    <div class="text-xs font-bold text-gold-600">4강 · 13–16주</div>
+                    <h4 class="mt-1 text-sm sm:text-base font-bold text-slate-900 break-keep">이것이 신앙생활의 핵심입니다</h4>
+                    <ol class="mt-3 divide-y divide-slate-200/70 text-xs">
+                      <li class="py-2 flex items-start gap-2.5">
+                        <span class="w-7 shrink-0 font-bold text-gold-700">13주</span>
+                        <span class="text-slate-700 leading-relaxed break-keep">영원히 불변하는 말씀</span>
+                      </li>
+                      <li class="py-2 flex items-start gap-2.5">
+                        <span class="w-7 shrink-0 font-bold text-gold-700">14주</span>
+                        <span class="text-slate-700 leading-relaxed break-keep">대화 그리고 특권, 기도</span>
+                      </li>
+                      <li class="py-2 flex items-start gap-2.5">
+                        <span class="w-7 shrink-0 font-bold text-gold-700">15주</span>
+                        <span class="text-slate-700 leading-relaxed break-keep">예배로 부르시는 하나님</span>
+                      </li>
+                      <li class="py-2 flex items-start gap-2.5">
+                        <span class="w-7 shrink-0 font-bold text-gold-700">16주</span>
+                        <span class="text-slate-700 leading-relaxed break-keep">참된 성도의 만남, 교제</span>
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-100 flex justify-end">
+                  <button type="button" onclick="toggleCourse('step1')" class="text-xs font-semibold text-slate-500 hover:text-brand-700 transition">
+                    새가족반 닫기 ▲
+                  </button>
                 </div>
               </div>
             </div>
@@ -814,7 +925,7 @@
   </section>
 
   <!-- ==================== 6. 설교 말씀 (Google Sheets 연동) ==================== -->
-  <section id="sermons" class="py-20 sm:py-24 bg-slate-50 border-b border-slate-100">
+  <section id="sermons" data-page="sermons" class="hidden py-20 sm:py-24 bg-slate-50 border-b border-slate-100">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
@@ -839,7 +950,7 @@
   </section>
 
   <!-- ==================== 7. 온라인 주보 (Google Sheets + Drive 연동) ==================== -->
-  <section id="bulletin" class="py-20 sm:py-24 bg-white border-b border-slate-100">
+  <section id="bulletin" data-page="bulletin" class="hidden py-20 sm:py-24 bg-white border-b border-slate-100">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div>
         <p class="text-xs font-bold tracking-widest text-brand-600 uppercase">WEEKLY BULLETIN</p>
@@ -856,7 +967,7 @@
   </section>
 
   <!-- ==================== 8. 새가족 방문 안내 ==================== -->
-  <section id="newcomer" class="py-20 sm:py-24 bg-brand-50/40 border-b border-slate-100">
+  <section id="newcomer" data-page="newcomer" class="hidden py-20 sm:py-24 bg-brand-50/40 border-b border-slate-100">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="grid lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-6">
@@ -920,7 +1031,7 @@
   </section>
 
   <!-- ==================== 9. 오시는 길 ==================== -->
-  <section id="location" class="py-20 sm:py-24 bg-slate-50">
+  <section id="location" data-page="location" class="hidden py-20 sm:py-24 bg-slate-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="grid lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-6">
@@ -985,6 +1096,8 @@
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- ==================== 10. 푸터 ==================== -->
   <footer class="bg-slate-900 text-slate-400 py-12 text-sm">
@@ -1094,24 +1207,100 @@
       }
     }
 
-    // 다른 섹션(예: 새가족 안내)에서 특정 과정으로 이동하며 펼치기
+    // 카테고리별 단독 화면 전환 (SPA 탭 방식)
+    const VALID_PAGES = ["top", "about", "worship", "discipleship", "sermons", "bulletin", "newcomer", "location"];
+
+    function showPage(pageId, updateHash = true) {
+      const targetPage = VALID_PAGES.includes(pageId) ? pageId : "top";
+
+      // 모든 섹션 숨기고 선택한 카테고리만 표시
+      document.querySelectorAll("section[data-page]").forEach(sec => {
+        if (sec.dataset.page === targetPage) {
+          sec.classList.remove("hidden");
+          sec.classList.remove("page-active");
+          void sec.offsetWidth;
+          sec.classList.add("page-active");
+        } else {
+          sec.classList.add("hidden");
+          sec.classList.remove("page-active");
+        }
+      });
+
+      // 데스크톱 메뉴 활성화 표시
+      document.querySelectorAll("[data-nav]").forEach(link => {
+        const isCurrent = link.dataset.nav === targetPage;
+        if (link.dataset.navPill === "true") {
+          link.classList.toggle("ring-2", isCurrent);
+          link.classList.toggle("ring-brand-300", isCurrent);
+          link.classList.toggle("ring-offset-2", isCurrent);
+        } else {
+          link.classList.toggle("text-brand-700", isCurrent);
+          link.classList.toggle("font-bold", isCurrent);
+          link.classList.toggle("border-brand-700", isCurrent);
+          link.classList.toggle("border-transparent", !isCurrent);
+        }
+      });
+
+      // 모바일 메뉴 활성화 표시
+      document.querySelectorAll("[data-mobile-nav]").forEach(link => {
+        const isCurrent = link.dataset.mobileNav === targetPage;
+        if (link.dataset.navPill !== "true") {
+          link.classList.toggle("bg-brand-50", isCurrent);
+          link.classList.toggle("text-brand-700", isCurrent);
+          link.classList.toggle("font-bold", isCurrent);
+        }
+      });
+
+      // 모바일 메뉴 닫기
+      mobileMenu.classList.add("hidden");
+
+      // 화면 상단으로 즉시 이동
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      // 주소창 해시 갱신 (브라우저 뒤로가기/앞으로가기 지원)
+      if (updateHash) {
+        const newHash = targetPage === "top" ? "#top" : "#" + targetPage;
+        if (window.location.hash !== newHash) {
+          history.pushState(null, "", newHash);
+        }
+      }
+    }
+
+    // 내부 앵커 링크 클릭 시 스크롤 대신 해당 카테고리 화면으로 전환
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const hash = link.getAttribute("href").slice(1);
+      if (VALID_PAGES.includes(hash)) {
+        e.preventDefault();
+        showPage(hash, true);
+      }
+    });
+
+    // 다른 섹션(예: 새가족 안내)에서 특정 양육과정으로 이동하며 펼치기
     function openAndScrollCourse(stepKey) {
+      showPage("discipleship", true);
       const targetCard = document.getElementById("course-" + stepKey);
       if (!targetCard) return;
       toggleCourse(stepKey, true);
       setTimeout(() => {
         targetCard.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 80);
+      }, 100);
     }
 
-    // URL 해시로 특정 과정 링크 진입 시 자동 펼침 지원 (예: #course-step2)
-    function checkInitialCourseHash() {
-      const hash = window.location.hash || "";
-      const match = hash.match(/^#(?:course-|discipleship-)(step[0-4])$/);
-      if (match) {
-        openAndScrollCourse(match[1]);
+    // URL 해시에 따라 초기 화면 및 뒤로가기/앞으로가기 처리
+    function syncPageFromHash() {
+      const rawHash = (window.location.hash || "").replace(/^#/, "");
+      const courseMatch = rawHash.match(/^(?:course-|discipleship-)(step[0-4])$/);
+      if (courseMatch) {
+        showPage("discipleship", false);
+        toggleCourse(courseMatch[1], true);
+        return;
       }
+      showPage(VALID_PAGES.includes(rawHash) ? rawHash : "top", false);
     }
+
+    window.addEventListener("hashchange", syncPageFromHash);
 
     function copyText(text, message) {
       navigator.clipboard.writeText(text).then(() => showToast(message));
@@ -1308,7 +1497,7 @@
       document.getElementById("modal-iframe").src = "";
     }
 
-    checkInitialCourseHash();
+    syncPageFromHash();
     initSermons();
     initBulletins();
   </script>
