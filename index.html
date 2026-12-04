@@ -457,8 +457,9 @@
               주일예배 경배와 찬양을 기도와 연습으로 함께 준비합니다.
             </p>
           </div>
-          <div class="mt-5 pt-3.5 border-t border-slate-100 text-xs font-medium text-slate-500">
-            팀명: The Face Worship
+          <div class="mt-5 pt-3.5 border-t border-slate-100 text-xs font-medium text-slate-500 flex items-center justify-between gap-2">
+            <span>팀명: The Face Worship</span>
+            <a href="#worship-team" onclick="event.preventDefault(); document.getElementById('worship-team').scrollIntoView({ behavior: 'smooth', block: 'start' });" class="text-brand-700 font-semibold hover:underline">팀 소개 ↓</a>
           </div>
         </div>
 
@@ -516,6 +517,67 @@
           </div>
           <div class="mt-5 pt-3.5 border-t border-slate-100 text-xs font-medium text-slate-500">
             진행: 전교인 필수 묵상과정
+          </div>
+        </div>
+      </div>
+
+      <!-- 찬양팀 소개: 더 페이스 워십 (The Face Worship) -->
+      <div id="worship-team" class="scroll-mt-24 mt-10 sm:mt-12 bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm">
+        <div class="grid lg:grid-cols-12">
+          <!-- 좌측 패널: 팀명 · 성구 · 핵심 선언 (데스크톱) -->
+          <div class="lg:col-span-5 bg-brand-900 text-white p-7 sm:p-9 lg:p-10 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-bold tracking-[0.18em] text-gold-200 uppercase">WORSHIP TEAM</p>
+              <h3 class="mt-2.5 font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight">더 페이스 워십</h3>
+              <p class="mt-1 text-sm font-medium tracking-wide text-brand-200">The Face Worship</p>
+
+              <div class="mt-6 pt-5 border-t border-white/15">
+                <p class="font-serif text-sm sm:text-base text-white/95 leading-relaxed break-keep">
+                  “여호와여 내가 주의 얼굴을 찾으리이다”
+                </p>
+                <p class="mt-1.5 text-xs font-bold tracking-wide text-gold-200">시편 27:8</p>
+              </div>
+            </div>
+
+            <div class="hidden lg:block mt-10 pt-6 border-t border-white/15 space-y-1.5">
+              <p class="font-serif text-xl font-bold text-gold-200 tracking-tight">오직 주의 얼굴.</p>
+              <p class="text-sm font-semibold text-white/95">이것이 우리의 찬양입니다.</p>
+              <p class="text-sm font-semibold text-white/95">이것이 더 페이스 워십입니다.</p>
+            </div>
+          </div>
+
+          <!-- 우측 패널: 선언문 본문 -->
+          <div class="lg:col-span-7 p-7 sm:p-9 lg:p-11 bg-white flex flex-col justify-center">
+            <p class="font-serif text-lg sm:text-xl font-bold text-brand-800 leading-snug break-keep">
+              우리는 오직 주의 얼굴만을 구합니다.
+            </p>
+
+            <div class="mt-6 pl-4 border-l-2 border-gold-200 space-y-1.5 text-sm sm:text-[15px] text-slate-600 leading-relaxed break-keep">
+              <p>무대를 구하지 않습니다.</p>
+              <p>박수를 구하지 않습니다.</p>
+              <p>감정이 끓어오르는 순간을 구하지 않습니다.</p>
+              <p class="pt-1 font-semibold text-slate-900">주님이 주시는 어떤 선물보다, 주님 자신을 원합니다.</p>
+            </div>
+
+            <div class="mt-6 space-y-1.5 text-sm sm:text-[15px] text-slate-700 leading-relaxed break-keep">
+              <p>우리의 찬양이 향하는 곳은 단 하나입니다.</p>
+              <p>살아 계신 하나님과 얼굴을 마주하는 <strong class="font-semibold text-brand-800">깊은 교제의 자리</strong>,</p>
+              <p><strong class="font-semibold text-brand-800">영광스러운 임재의 현장</strong>입니다.</p>
+            </div>
+
+            <div class="mt-6 space-y-1.5 text-sm sm:text-[15px] text-slate-700 leading-relaxed break-keep">
+              <p>예수의 피로 열린 그 길을 따라 담대히 나아갑니다<span class="font-semibold text-gold-700">(히 10:19-20)</span>.</p>
+              <p>그 얼굴 앞에 엎드리고,</p>
+              <p>그 얼굴을 노래하고,</p>
+              <p>그 얼굴을 품은 채 세상으로 나아갑니다.</p>
+            </div>
+
+            <!-- 모바일 전용 클라이맥스 마무리 -->
+            <div class="lg:hidden mt-7 pt-5 border-t border-slate-100 space-y-1">
+              <p class="font-serif text-lg font-bold text-brand-800">오직 주의 얼굴.</p>
+              <p class="text-sm font-semibold text-slate-900">이것이 우리의 찬양입니다.</p>
+              <p class="text-sm font-semibold text-slate-900">이것이 더 페이스 워십입니다.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -1439,6 +1501,14 @@
     // URL 해시에 따라 초기 화면 및 뒤로가기/앞으로가기 처리
     function syncPageFromHash() {
       const rawHash = (window.location.hash || "").replace(/^#/, "");
+      if (rawHash === "worship-team") {
+        showPage("worship", false);
+        setTimeout(() => {
+          const el = document.getElementById("worship-team");
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 100);
+        return;
+      }
       const courseMatch = rawHash.match(/^(?:course-|discipleship-)(step[0-4])$/);
       if (courseMatch) {
         showPage("discipleship", false);
